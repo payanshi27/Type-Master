@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Type Master</h1>
+            <div class="modes" role="group" aria-label="Timer duration">
+                <button class="mode-btn" data-time="15" type="button">15s</button>
+                <button class="mode-btn active" data-time="30" type="button">30s</button>
+                <button class="mode-btn" data-time="60" type="button">60s</button>
+            </div>
+        </header>
+
+        <section class="stats-bar" aria-live="polite">
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">30s</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value" id="wpm">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="accuracy">100%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Best</span>
+                <span class="stat-value" id="best-wpm">0</span>
+            </div>
+        </section>
+
+        <section class="typing-area focused" id="typing-area">
+            <div id="text-display" class="text-display" aria-label="Text to type"></div>
+            <p class="focus-hint" id="focus-hint">Click the box or input to focus</p>
+        </section>
+
+        <input
+            type="text"
+            id="input-field"
+            placeholder="Start typing here..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Typing input"
+        />
+
+        <section class="results hidden" id="results" aria-live="polite">
+            <h2 id="results-title">Time's up!</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <span class="stat-label">WPM</span>
+                    <span class="result-value" id="final-wpm">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="result-value" id="final-accuracy">0%</span>
+                </div>
+                <div class="result-item">
+                    <span class="stat-label">Correct</span>
+                    <span class="result-value correct" id="final-correct">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="stat-label">Incorrect</span>
+                    <span class="result-value incorrect" id="final-incorrect">0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button id="reset-btn" type="button">Reset</button>
+            <span class="shortcut-hint">Press <kbd>Esc</kbd> to restart</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
